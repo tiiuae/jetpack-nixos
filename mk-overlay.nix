@@ -122,6 +122,10 @@ makeScope final.newScope (self: {
   # Standalone OP-TEE host tools are independent of machine firmware configuration.
   genEkb = self.callPackage ./pkgs/optee/host-tools/gen-ekb.nix { };
   ftpmManufacturingTools = self.callPackage ./pkgs/optee/host-tools/ftpmManufacturingTools.nix { };
+  ftpmSimTooling = self.callPackage ./pkgs/optee/ftpm-sim-tooling.nix { };
+  
+  inherit (final.callPackages ./pkgs/uefi-firmware/r${l4tMajorVersion} { inherit (self) l4tMajorMinorPatchVersion patchfv; })
+    uefi-firmware jetsonStandaloneMMOptee;
 
   # Unconfigured flashing tools and OTA helpers, for use outside a NixOS
   # configuration (e.g. recovery tooling). `config.hardware.nvidia-jetpack.firmwarePkgs`
