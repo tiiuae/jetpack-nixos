@@ -509,7 +509,7 @@ in
         jetsonDevicePkgs = (lib.mapAttrs (_: lib.warn "system.build.jetsonDevicePkgs is deprecated, use config.hardware.nvidia-jetpack.firmwarePkgs") cfg.firmwarePkgs);
 
         # Left here for compatibility
-        inherit (cfg.firmwarePkgs) uefiCapsuleUpdate flashScript initrdFlashScript legacyFlashScript fuseScript signedFirmware;
+        inherit (cfg.firmwarePkgs) uefiCapsuleUpdate flashScript initrdFlashScript legacyFlashScript signedFlashScript fuseScript signedFirmware;
 
       }
       (lib.optionalAttrs cfg.firmware.fskp.enable { inherit (cfg.firmwarePkgs) fskpFuseScript; })
