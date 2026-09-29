@@ -350,12 +350,13 @@ in
 
       # The first use of `pkgs.nvidia-jetpack` that NixOS forces, from its own
       # assertions, so it is where a `pkgs` without jetpack-nixos is reported.
-      boot.kernelPackages =
+      boot.kernelPackages = lib.mkDefault (
         assert lib.assertMsg (maybeJetpack != null) missingJetpackMessage;
         (if cfg.kernel.realtime then
           pkgs.nvidia-jetpack.rtkernelPackages
         else
-          pkgs.nvidia-jetpack.kernelPackages).extend cfg.kernelPackagesExtension;
+          pkgs.nvidia-jetpack.kernelPackages).extend cfg.kernelPackagesExtension
+      );
 
       boot.kernelParams = [
         # Needed on Orin at least, but upstream has it for both

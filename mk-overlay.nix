@@ -195,6 +195,9 @@ makeScope final.newScope (self: {
   # Make visible for Hydra
   recurseForDerivations = true;
 }
+// final.lib.optionalAttrs (l4tMajorVersion == "39") {
+  upstreamKernel = self.callPackage ./pkgs/kernels/r39/upstream-6.nix { kernelPatches = [ ]; };
+}
   # Add the L4T packages
   # NOTE: Since this is adding packages to the top-level, and callPackage's auto args functionality draws from that
   # attribute set, we cannot use self.callPackages because we would end up with infinite recursion.
