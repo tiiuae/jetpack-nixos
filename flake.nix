@@ -179,6 +179,7 @@
       };
 
       nixosModules.default = import ./modules/default.nix self.overlays.default;
+      nixosModules.orin-virtualization = ./modules/orin-virtualization.nix;
 
       lib = {
         # `{ overlays, config }` for instantiating the Nixpkgs that a JetPack
