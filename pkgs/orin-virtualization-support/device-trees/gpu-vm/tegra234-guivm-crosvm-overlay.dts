@@ -20,6 +20,16 @@
 			compatible = "nvidia,tegra234";
 		};
 	};
+
+	fragment@1 {
+		target-path = "/pci";
+
+		__overlay__ {
+			// Crosvm devices can reach only Crosvm RAM, so keep PCI DMA out of the
+			// VFIO-backed RAM below it. 64 GiB covers any Orin guest's RAM.
+			dma-ranges = <0x3000000 0x20 0x0 0x20 0x0 0x10 0x0>;
+		};
+	};
 };
 
 // Crosvm supplies PSCI, CPUs, GIC, virtio, BPMP and DCE. Reuse only the

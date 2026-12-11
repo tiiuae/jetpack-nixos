@@ -11,6 +11,7 @@
 }:
 let
   inherit (role) capabilities;
+  inherit (role.crosvmLayout) memoryBase;
   overlayDts = "${dtsRoot}/${role.crosvmOverlayDts}";
   gpuDtsDir = "${dtsRoot}/gpu-vm";
   dispDtsDir = "${dtsRoot}/disp-vm";
@@ -63,6 +64,8 @@ pkgs.stdenv.mkDerivation {
     for symbol in ${lib.escapeShellArgs (map (device: device.dtSymbol) role.crosvmDevices)}; do
       fdtget ${role.crosvmOverlayName}.dtbo /__symbols__ "$symbol" >/dev/null
     done
+    test "$(fdtget -t x ${role.crosvmOverlayName}.dtbo /fragment@1/__overlay__ dma-ranges \
+      | cut -d' ' -f2-5)" = "${cell64 memoryBase} ${cell64 memoryBase}"
   ''
   + lib.optionalString (!capabilities.display || capabilities.gpu) ''
     test "$(fdtget -t s ${role.crosvmOverlayName}.dtbo \
